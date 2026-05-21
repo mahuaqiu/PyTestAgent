@@ -20,7 +20,9 @@
       "Bash(.venv/Scripts/activate)",
       "Bash(pytest tests/ -v)",
       "Bash(python -c \"from app.executor.report_handler import report_handler; print\\('OK'\\)\")",
-      "Bash(.venv/Scripts/python.exe -m pytest tests/ -v)"
+      "Bash(.venv/Scripts/python.exe -m pytest tests/ -v)",
+      "Bash(python -m py_compile app/git_ops/repo_manager.py)",
+      "Bash(python *)"
     ]
   }
 }
