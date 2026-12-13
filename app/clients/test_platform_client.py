@@ -19,6 +19,10 @@ from datetime import datetime
 from app.config import config
 from app.utils.logger import logger, log_request, log_response, log_exception
 
+# 平台 test_report_detail 表的字段长度上限，超长会被数据库拒绝
+MAX_FAIL_STEP_LENGTH = 100
+MAX_FAIL_REASON_LENGTH = 500
+
 
 class TestPlatformClient:
     """测试平台客户端"""
@@ -97,9 +101,9 @@ class TestPlatformClient:
             "taskProjectID": task_project_id,
             "taskName": task_name,
             "caseName": case_name,
-            "caseFailStep": case_fail_step,
+            "caseFailStep": case_fail_step[:MAX_FAIL_STEP_LENGTH],
             "caseFailLog": case_fail_log,
-            "failReason": fail_reason,
+            "failReason": fail_reason[:MAX_FAIL_REASON_LENGTH],
             "round": round,
             "testcaseBlockID": testcase_block_id,
             "logUrl": log_url or "",
