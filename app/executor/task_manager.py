@@ -175,7 +175,7 @@ class TaskManager:
             execution_id=execution_id
         )
 
-        # 处理报告和上报
+        # 处理报告和上报（成功与失败都带任务名、用例名）
         result_data = await report_handler.process_report(
             task_project_id=context.task_project_id,
             round=int(context.run_round),
@@ -183,7 +183,9 @@ class TaskManager:
             repo_path=repo_path,
             testcase_number=testcase.number,
             testcase_uri=testcase.uri,  # 使用 testcase.uri 作为 tcid
-            exec_result=exec_result
+            exec_result=exec_result,
+            task_name=context.task_project_name,
+            case_name=testcase.name
         )
 
         # 失败时上报到测试平台

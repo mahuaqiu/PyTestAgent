@@ -24,7 +24,9 @@ class ReportHandler:
         repo_path: Path,
         testcase_number: str,
         testcase_uri: str,
-        exec_result: Dict
+        exec_result: Dict,
+        task_name: str = "",
+        case_name: str = ""
     ) -> Dict:
         """
         处理测试报告
@@ -35,13 +37,15 @@ class ReportHandler:
 
         report_url = ""
 
-        # 上传报告
+        # 上传报告（成功与失败都上报任务名、用例名）
         if report_file:
             report_url = await test_platform_client.upload_report(
                 task_project_id=task_project_id,
                 round=round,
                 testcase_block_id=testcase_block_id,
-                report_file=report_file
+                report_file=report_file,
+                task_name=task_name,
+                case_name=case_name
             )
             if report_url:
                 logger.info(f"报告上传成功: {report_url}")

@@ -120,9 +120,14 @@ class TestPlatformClient:
         task_project_id: str,
         round: int,
         testcase_block_id: str,
-        report_file: Path
+        report_file: Path,
+        task_name: Optional[str] = None,
+        case_name: Optional[str] = None
     ) -> Optional[str]:
-        """上传报告文件，返回报告URL"""
+        """上传报告文件，返回报告URL
+
+        成功与失败的用例都带上任务名、用例名，平台据此展示成功记录。
+        """
         if not report_file.exists():
             logger.warning(f"报告文件不存在: {report_file}")
             return None
@@ -133,6 +138,10 @@ class TestPlatformClient:
             "round": round,
             "testcaseBlockID": testcase_block_id
         }
+        if task_name:
+            data["taskName"] = task_name
+        if case_name:
+            data["caseName"] = case_name
 
         with open(report_file, 'rb') as f:
             files = {
